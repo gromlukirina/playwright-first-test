@@ -20,7 +20,8 @@ jobs:
           cache: maven
 
       - name: Install Playwright browsers
-          run: mvn -B exec:java -e -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install chromium"
+        run: |
+          mvn -B exec:java -e -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install chromium"
 
       - name: Run tests
         env:
