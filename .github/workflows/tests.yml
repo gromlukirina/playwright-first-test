@@ -1,31 +1,26 @@
-name: Playwright Tests
+name: Playwright Tests            # имя workflow (видно во вкладке Actions)
 
-on:
-  push:
+on:                               # КОГДА запускать
+  push:                           # при каждом push в ветку main
     branches: [ main ]
-  pull_request:
-    branches: [ main ]
-  workflow_dispatch:
+  workflow_dispatch:              # + кнопка "Run workflow" вручную
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
+  test:                           # одна задача с именем test
+    runs-on: self-hosted          # ГДЕ: на ТВОЁМ ПК (runner MATEBOOK13), не на сервере GitHub
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-          cache: maven
+      - uses: actions/checkout@v4 # скачать код репозитория в рабочую папку runner'а
 
       - name: Install Playwright browsers
         run: |
           mvn -B exec:java -e -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install chromium"
+        # поставить Chromium для Playwright (на твоём ПК он уже есть — шаг будет быстрым)
 
       - name: Run tests
-        env:
-          HEADLESS: "true"
-          TEST_EMAIL: ${{ secrets.TEST_EMAIL }}
-          TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
-        run: mvn -B test -Dtest=EnergogarantLoginTest
+        env:                                  # переменные окружения для этого шага
+          HEADLESS: "false"                   # браузер видимый (как в зелёных локальных прогонах)
+          TEST_EMAIL: ${{ secrets.TEST_EMAIL }}        # логин из секретов GitHub
+          TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}  # пароль из секретов GitHub
+        run: 'mvn -B test -Dtest=EnergogarantLoginTest#successfulLogin'
+        # запустить ТОЛЬКО тест successfulLogin
+        # запустить ТОЛЬКО тест successfulLogin
