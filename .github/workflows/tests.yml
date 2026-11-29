@@ -13,7 +13,7 @@ jobs:
 
       - name: Install Playwright browsers
         run: |
-          ./mvnw -B exec:java -e -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install chromium"
+          ./mvnw -B exec:java -e "-Dexec.mainClass=com.microsoft.playwright.CLI" "-Dexec.args=install chromium"
         # поставить Chromium для Playwright (на твоём ПК он уже есть — шаг будет быстрым)
 
       - name: Run tests
