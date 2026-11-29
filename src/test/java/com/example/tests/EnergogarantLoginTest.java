@@ -22,7 +22,7 @@ public class EnergogarantLoginTest {
                 new BrowserType.LaunchOptions().setHeadless(headless));
 
         page = browser.newPage();
-        page.navigate("https://energogarant.ru/");
+        page.navigate(ConfigReader.getProperty("site.url"));
         loginPage = new EnergogarantLoginPage(page);
     }
 
