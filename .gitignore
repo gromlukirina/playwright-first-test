@@ -1,11 +1,12 @@
 # Файлы с секретами и паролями
 config.properties
 *.properties
+!.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
 *.png
 .idea/
 
 target/
-!.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 
