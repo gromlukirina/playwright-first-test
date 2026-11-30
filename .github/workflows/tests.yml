@@ -4,22 +4,29 @@ on:                               # КОГДА запускать
   push:                           # при каждом push в ветку main
     branches: [ main ]
   workflow_dispatch:              # + кнопка "Run workflow" вручную
+    inputs:
+      environment:
+        description: 'Choose environment'
+        required: true
+        default: 'test-env'
+        type: choice
+        options:
+          - test-env
+          - prod-env
 
 jobs:
   test:                           # одна задача с именем test
-    runs-on: self-hosted          # ГДЕ: на ТВОЁМ ПК (runner MATEBOOK13), не на сервере GitHub
+    runs-on: self-hosted          # ГДЕ: на ТВОЁМ ПК (runner MATEBOOK13)
     steps:
-      - uses: actions/checkout@v4 # скачать код репозитория в рабочую папку runner'а
+      - uses: actions/checkout@v4 # скачать код репозитория
 
       - name: Install Playwright browsers
         run: |
           ./mvnw -B exec:java -e "-Dexec.mainClass=com.microsoft.playwright.CLI" "-Dexec.args=install chromium"
-        # поставить Chromium для Playwright (на твоём ПК он уже есть — шаг будет быстрым)
 
       - name: Run tests
-        env:                                  # переменные окружения для этого шага
-          HEADLESS: "false"                   # браузер видимый (как в зелёных локальных прогонах)
-          TEST_EMAIL: ${{ secrets.TEST_EMAIL }}        # логин из секретов GitHub
-          TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}  # пароль из секретов GitHub
-        run: './mvnw -B test -Ptest-env -Dtest=EnergogarantLoginTest#successfulLogin'
-        # запустить ТОЛЬКО тест successfulLogin
+        env:
+          HEADLESS: "false"
+          TEST_EMAIL: ${{ secrets.TEST_EMAIL }}
+          TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
+        run: './mvnw -B test -P${{ github.event.inputs.environment || ''test-env'' }} -Dtest=EnergogarantLoginTest#successfulLogin'
