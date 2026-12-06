@@ -31,7 +31,7 @@ jobs:
           TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
         run: './mvnw -B test -P${{ github.event.inputs.environment || ''test-env'' }} -Dtest=EnergogarantLoginTest#successfulLogin'
 
-         - name: Generate Allure Report
+      - name: Generate Allure Report
         run: ./mvnw allure:report
 
       - name: Upload Allure Report
