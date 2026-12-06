@@ -26,7 +26,16 @@ jobs:
 
       - name: Run tests
         env:
-          HEADLESS: "false"
+          HEADLESS: "true"
           TEST_EMAIL: ${{ secrets.TEST_EMAIL }}
           TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
         run: './mvnw -B test -P${{ github.event.inputs.environment || ''test-env'' }} -Dtest=EnergogarantLoginTest#successfulLogin'
+
+         - name: Generate Allure Report
+        run: ./mvnw allure:report
+
+      - name: Upload Allure Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report-${{ github.run_id }}
+          path: target/site/allure-maven-plugin
