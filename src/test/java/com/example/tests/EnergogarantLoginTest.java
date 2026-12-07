@@ -5,6 +5,10 @@ import com.microsoft.playwright.*;
 import org.junit.jupiter.api.*;
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 import java.util.regex.Pattern;
+import io.qameta.allure.Description;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Step;
 
 public class EnergogarantLoginTest {
 
@@ -46,17 +50,30 @@ public class EnergogarantLoginTest {
     }
 
     @Test
+    @Description("Проверка успешного входа в личный кабинет Энергогарант")
+    @Severity(SeverityLevel.CRITICAL)
     void successfulLogin() {
         String email = ConfigReader.getProperty("test.email");
         String password = ConfigReader.getProperty("test.password");
 
-        loginPage.login(email, password);
+        enterCredentials(email, password);
+        clickLoginButton();
+        verifyDashboard();
+    }
 
-        // ждём редирект в личный кабинет
+    @Step("Ввести логин и пароль")
+    void enterCredentials(String email, String password) {
+        loginPage.login(email, password);
+    }
+
+    @Step("Нажать кнопку 'Войти' и дождаться редиректа")
+    void clickLoginButton() {
         page.waitForURL("**/moi-polisy/**",
                 new Page.WaitForURLOptions().setTimeout(15000));
+    }
 
-        // доказательство входа: URL + заголовок страницы полисов
+    @Step("Проверить переход в личный кабинет")
+    void verifyDashboard() {
         assertThat(page).hasURL(Pattern.compile(".*moi-polisy.*"));
         assertThat(page.locator("h1:has-text(\"Мои полисы\")")).isVisible();
     }
