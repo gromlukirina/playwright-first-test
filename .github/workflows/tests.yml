@@ -20,6 +20,7 @@ jobs:
       contents: write       # ← ДОБАВИТЬ: разрешить пушить код
       pages: write          # ← ДОБАВИТЬ: разрешить деплой на Pages
       id-token: write       # ← ДОБАВИТЬ: нужно для GitHub Pages
+
     runs-on: self-hosted          # ГДЕ: на ТВОЁМ ПК (runner MATEBOOK13)
     steps:
       - uses: actions/checkout@v4 # скачать код репозитория
@@ -39,6 +40,12 @@ jobs:
         run: |
           Invoke-WebRequest -Uri "https://github.com/allure-framework/allure2/releases/download/2.27.0/allure-2.27.0.zip" -OutFile "allure.zip"
           Expand-Archive -Path "allure.zip" -DestinationPath "." -Force
+
+      - name: Debug: check allure-results
+        run: |
+          Write-Host "=== Files in target/allure-results ==="
+          Get-ChildItem -Path target/allure-results -Recurse -ErrorAction SilentlyContinue | Select-Object FullName, Length
+          Write-Host "=== Total files: $((Get-ChildItem -Path target/allure-results -Recurse -File -ErrorAction SilentlyContinue).Count) ==="
 
       - name: Generate Allure Report
         run: |
