@@ -16,6 +16,10 @@ on:                               # КОГДА запускать
 
 jobs:
   test:                           # одна задача с именем test
+    permissions:
+      contents: write       # ← ДОБАВИТЬ: разрешить пушить код
+      pages: write          # ← ДОБАВИТЬ: разрешить деплой на Pages
+      id-token: write       # ← ДОБАВИТЬ: нужно для GitHub Pages
     runs-on: self-hosted          # ГДЕ: на ТВОЁМ ПК (runner MATEBOOK13)
     steps:
       - uses: actions/checkout@v4 # скачать код репозитория
