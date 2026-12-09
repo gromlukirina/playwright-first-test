@@ -1,9 +1,9 @@
-name: Playwright Tests            # имя workflow (видно во вкладке Actions)
+name: Playwright Tests
 
-on:                               # КОГДА запускать
-  push:                           # при каждом push в ветку main
+on:
+  push:
     branches: [ main ]
-  workflow_dispatch:              # + кнопка "Run workflow" вручную
+  workflow_dispatch:
     inputs:
       environment:
         description: 'Choose environment'
@@ -15,15 +15,15 @@ on:                               # КОГДА запускать
           - prod-env
 
 jobs:
-  test:                           # одна задача с именем test
+  test:
     permissions:
-      contents: write       # ← ДОБАВИТЬ: разрешить пушить код
-      pages: write          # ← ДОБАВИТЬ: разрешить деплой на Pages
-      id-token: write       # ← ДОБАВИТЬ: нужно для GitHub Pages
+      contents: write
+      pages: write
+      id-token: write
 
-    runs-on: self-hosted          # ГДЕ: на ТВОЁМ ПК (runner MATEBOOK13)
+    runs-on: self-hosted
     steps:
-      - uses: actions/checkout@v4 # скачать код репозитория
+      - uses: actions/checkout@v4
 
       - name: Install Playwright browsers
         run: |
@@ -41,7 +41,7 @@ jobs:
           Invoke-WebRequest -Uri "https://github.com/allure-framework/allure2/releases/download/2.27.0/allure-2.27.0.zip" -OutFile "allure.zip"
           Expand-Archive -Path "allure.zip" -DestinationPath "." -Force
 
-      - name: Debug: check allure-results
+      - name: "Debug check allure-results"
         run: |
           Write-Host "=== Files in target/allure-results ==="
           Get-ChildItem -Path target/allure-results -Recurse -ErrorAction SilentlyContinue | Select-Object FullName, Length
