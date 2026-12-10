@@ -64,10 +64,14 @@ jobs:
       - name: Download previous history
         if: always()
         run: |
+          $historyDir = "allure-results/history"
+          if (-not (Test-Path $historyDir)) {
+            New-Item -ItemType Directory -Path $historyDir -Force
+          }
           $reportUrl = "https://gromlukirina.github.io/playwright-first-test/history/history.json"
           try {
-            Invoke-WebRequest -Uri $reportUrl -OutFile "allure-results/history.json" -ErrorAction Stop
-            Write-Host "Downloaded previous history"
+            Invoke-WebRequest -Uri $reportUrl -OutFile "$historyDir/history.json" -ErrorAction Stop
+            Write-Host "Downloaded previous history to $historyDir/history.json"
           } catch {
             Write-Host "No previous history found (first run)"
           }
