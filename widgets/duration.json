@@ -1,1 +1,1 @@
-[{"uid":"a16315e86ee1831a","name":"successfulLogin()","time":{"start":1796896345743,"stop":1796896380652,"duration":34909},"status":"passed","severity":"critical"}]
+[{"uid":"d04488816060bb9f","name":"successfulLogin()","time":{"start":1796898495826,"stop":1796898534724,"duration":38898},"status":"broken","severity":"critical"}]
