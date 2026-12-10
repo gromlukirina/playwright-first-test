@@ -57,8 +57,20 @@ jobs:
         if: always()
         run: |
           $env = "${{ github.event.inputs.environment || 'test-env' }}"
-          $content = "Browser=Chromium (headless)`nEnvironment=$env`nURL=https://energogarant.ru/`nOS=Windows (self-hosted runner)`nJava=21"
-          Set-Content -Path "allure-results/environment.properties" -Value $content -Encoding UTF8 
+          $date = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
+          $content = "Browser=Chromium (headless)`nEnvironment=$env`nURL=https://energogarant.ru/`nOS=Windows (self-hosted runner)`nJava=21`nRun date=$date`nRun by=${{ github.actor }}"
+          Set-Content -Path "allure-results/environment.properties" -Value $content -Encoding UTF8
+
+      - name: Download previous history
+        if: always()
+        run: |
+          $reportUrl = "https://gromlukirina.github.io/playwright-first-test/history/history.json"
+          try {
+            Invoke-WebRequest -Uri $reportUrl -OutFile "allure-results/history.json" -ErrorAction Stop
+            Write-Host "Downloaded previous history"
+          } catch {
+            Write-Host "No previous history found (first run)"
+          }
 
       - name: Generate Allure Report
         if: always()
