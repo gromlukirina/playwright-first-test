@@ -41,11 +41,15 @@ jobs:
           Invoke-WebRequest -Uri "https://github.com/allure-framework/allure2/releases/download/2.27.0/allure-2.27.0.zip" -OutFile "allure.zip"
           Expand-Archive -Path "allure.zip" -DestinationPath "." -Force
 
-      - name: "Debug check allure-results"
+      - name: Debug check allure-results
         run: |
           Write-Host "=== Files in target/allure-results ==="
           Get-ChildItem -Path target/allure-results -Recurse -ErrorAction SilentlyContinue | Select-Object FullName, Length
-          Write-Host "=== Total files: $((Get-ChildItem -Path target/allure-results -Recurse -File -ErrorAction SilentlyContinue).Count) ==="
+          Write-Host "=== Total files in target/allure-results: $((Get-ChildItem -Path target/allure-results -Recurse -File -ErrorAction SilentlyContinue).Count) ==="
+          Write-Host ""
+          Write-Host "=== Searching entire project for allure result files ==="
+          Get-ChildItem -Path . -Recurse -Filter "*-result.json" -ErrorAction SilentlyContinue | Select-Object FullName
+          Write-Host "=== Total result files found: $((Get-ChildItem -Path . -Recurse -Filter '*-result.json' -ErrorAction SilentlyContinue).Count) ==="
 
       - name: Generate Allure Report
         run: |
