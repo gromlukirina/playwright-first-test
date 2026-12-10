@@ -1,1 +1,1 @@
-{"uid":"98d3104e051c652961429bf95fa0b5d6","name":"suites","children":[]}
+{"uid":"98d3104e051c652961429bf95fa0b5d6","name":"suites","children":[{"name":"com.example.tests.EnergogarantLoginTest","children":[{"name":"successfulLogin()","uid":"50e49a26f0cc21c2","parentUid":"9a9521ba72bac9246cddcea3ae1379fc","status":"broken","time":{"start":1796886377172,"stop":1796886391083,"duration":13911},"flaky":false,"newFailed":false,"newPassed":false,"newBroken":false,"retriesCount":0,"retriesStatusChange":false,"parameters":[],"tags":[]}],"uid":"9a9521ba72bac9246cddcea3ae1379fc"}]}
