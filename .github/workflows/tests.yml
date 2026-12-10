@@ -56,7 +56,7 @@ jobs:
       - name: Generate Allure Report
         if: always()
         run: |
-          ./allure-2.27.0/bin/allure.bat generate target/allure-results -o allure-report --clean
+          ./allure-2.27.0/bin/allure.bat generate allure-results -o allure-report --clean
 
       - name: Deploy to GitHub Pages
         if: always()
