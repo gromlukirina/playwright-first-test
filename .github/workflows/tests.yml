@@ -53,6 +53,13 @@ jobs:
           Get-ChildItem -Path . -Recurse -Filter "*-result.json" -ErrorAction SilentlyContinue | Select-Object FullName
           Write-Host "=== Total result files found: $((Get-ChildItem -Path . -Recurse -Filter '*-result.json' -ErrorAction SilentlyContinue).Count) ==="
 
+      - name: Create environment.properties
+        if: always()
+        run: |
+          $env = "${{ github.event.inputs.environment || 'test-env' }}"
+          $content = "Browser=Chromium (headless)`nEnvironment=$env`nURL=https://energogarant.ru/`nOS=Windows (self-hosted runner)`nJava=21"
+          Set-Content -Path "allure-results/environment.properties" -Value $content -Encoding UTF8 
+
       - name: Generate Allure Report
         if: always()
         run: |
