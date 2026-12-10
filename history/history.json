@@ -1,1 +1,1 @@
-{"da200476a5943ae50139a26f18a0edb4":{"statistic":{"failed":0,"broken":1,"skipped":0,"passed":0,"unknown":0,"total":1},"items":[{"uid":"d04488816060bb9f","status":"broken","statusDetails":"Timeout 15000ms exceeded","time":{"start":1796898495826,"stop":1796898534724,"duration":38898}}]}}
+{"da200476a5943ae50139a26f18a0edb4":{"statistic":{"failed":0,"broken":0,"skipped":0,"passed":1,"unknown":0,"total":1},"items":[{"uid":"4d4c25f2a6762799","status":"passed","time":{"start":1796898663473,"stop":1796898695451,"duration":31978}}]}}

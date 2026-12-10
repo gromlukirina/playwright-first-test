@@ -1,1 +1,1 @@
-[{"values":["Chromium (headless)"],"name":"ï»¿Browser"},{"values":["test-env"],"name":"Environment"},{"values":["https://energogarant.ru/"],"name":"URL"},{"values":["Windows (self-hosted runner)"],"name":"OS"},{"values":["21"],"name":"Java"},{"values":["by=gromlukirina"],"name":"Run"}]
+[{"values":["Chromium (headless)"],"name":"ï»¿Browser"},{"values":["prod-env"],"name":"Environment"},{"values":["https://energogarant.ru/"],"name":"URL"},{"values":["Windows (self-hosted runner)"],"name":"OS"},{"values":["21"],"name":"Java"},{"values":["by=gromlukirina"],"name":"Run"}]
