@@ -37,11 +37,13 @@ jobs:
         run: './mvnw -B test -P${{ github.event.inputs.environment || ''test-env'' }} -Dtest=EnergogarantLoginTest#successfulLogin'
 
       - name: Download Allure CLI
+        if: always()
         run: |
           Invoke-WebRequest -Uri "https://github.com/allure-framework/allure2/releases/download/2.27.0/allure-2.27.0.zip" -OutFile "allure.zip"
           Expand-Archive -Path "allure.zip" -DestinationPath "." -Force
 
       - name: Debug check allure-results
+        if: always()
         run: |
           Write-Host "=== Files in target/allure-results ==="
           Get-ChildItem -Path target/allure-results -Recurse -ErrorAction SilentlyContinue | Select-Object FullName, Length
@@ -52,6 +54,7 @@ jobs:
           Write-Host "=== Total result files found: $((Get-ChildItem -Path . -Recurse -Filter '*-result.json' -ErrorAction SilentlyContinue).Count) ==="
 
       - name: Generate Allure Report
+        if: always()
         run: |
           ./allure-2.27.0/bin/allure.bat generate target/allure-results -o allure-report --clean
 
