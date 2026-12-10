@@ -1,2 +1,2 @@
 "Status","Start Time","Stop Time","Duration in ms","Parent Suite","Suite","Sub Suite","Test Class","Test Method","Name","Description"
-"passed","Thu Dec 10 13:43:00 MSK 2026","Thu Dec 10 13:43:32 MSK 2026","31619","","com.example.tests.EnergogarantLoginTest","","com.example.tests.EnergogarantLoginTest","successfulLogin","successfulLogin()","Проверка успешного входа в личный кабинет Энергогарант"
+"broken","Thu Dec 10 14:03:49 MSK 2026","Thu Dec 10 14:04:26 MSK 2026","37337","","com.example.tests.EnergogarantLoginTest","","com.example.tests.EnergogarantLoginTest","successfulLogin","successfulLogin()","Проверка успешного входа в личный кабинет Энергогарант"
